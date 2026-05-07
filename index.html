@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Radio University Vol.01 — 介護シフト管理 SaaS の実装・セキュリティ・競合優位性に関する戦略レポート">
+<title>Radio University — AI Strategy Report Vol.01</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+JP:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <span class="brand-mark">RU</span>
+      <span class="brand-name">Radio University</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#methodology">Methodology</a>
+      <a href="#research-note">Research</a>
+      <a href="#caregiving">Caregiving</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#security">Security</a>
+      <a href="#moat">Moat</a>
+      <a href="#critique">Critique</a>
+      <a href="#references">References</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <div class="meta-row">
+      <span class="meta-item">VOL. 01</span>
+      <span class="meta-item">2026 / 05</span>
+      <span class="meta-item">Tokyo Field Notes</span>
+    </div>
+    <h1 class="display">
+      <span class="display-pre">A field report on</span>
+      AI 事業戦略と<br>競合優位の構造。
+    </h1>
+    <p class="lede">
+      訪問介護のシフト管理・ルート最適化、創薬領域の関係構築、ゼロトラスト設計、
+      そして「真似のできない競合優位」の構造を、4 領域 9 文書にわたり徹底検証した戦略レポート。
+      <em>Vol.01 — Caregiving SaaS edition.</em>
+    </p>
+    <dl class="key-figures">
+      <div><dt>Critical risks</dt><dd>05</dd></div>
+      <div><dt>Sources cited</dt><dd>27</dd></div>
+      <div><dt>Implementation phases</dt><dd>05</dd></div>
+      <div><dt>Strategic layers</dt><dd>03</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="toc-block" aria-label="Table of contents">
+  <div class="wrap">
+    <p class="eyebrow">Contents</p>
+    <ol class="toc">
+      <li><a href="#methodology"><span class="num">01</span><span class="label">Methodology — レポート設計の前提</span></a></li>
+      <li><a href="#research-note"><span class="num">02</span><span class="label">Research Note — 異領域研究者との対話設計</span></a></li>
+      <li><a href="#caregiving"><span class="num">03</span><span class="label">Caregiving — シフトとルートの「3層の壁」</span></a></li>
+      <li><a href="#architecture"><span class="num">04</span><span class="label">Architecture — OR-Tools × LLM ハイブリッド</span></a></li>
+      <li><a href="#security"><span class="num">05</span><span class="label">Security — 7 層のゼロトラスト</span></a></li>
+      <li><a href="#moat"><span class="num">06</span><span class="label">Moat — Speed / Knowledge / Network</span></a></li>
+      <li><a href="#critique"><span class="num">07</span><span class="label">Critique — Devil&rsquo;s Advocate の判決</span></a></li>
+      <li><a href="#references"><span class="num">08</span><span class="label">References — 出典 27 件</span></a></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 01 Methodology -->
+<article id="methodology" class="chapter">
+  <div class="wrap">
+    <header class="chapter-head">
+      <span class="chapter-num">01</span>
+      <h2>Methodology<br><span class="ja">レポート設計の前提</span></h2>
+      <p class="chapter-deck">
+        本レポートは現場対話 → Web 一次調査 → 戦略文書化 → Devil's Advocate 検証、の 4 段で構成される。
+      </p>
+    </header>
+
+    <div class="grid-2">
+      <div class="callout">
+        <p class="eyebrow">調査範囲</p>
+        <ul class="bul">
+          <li>訪問介護・デイサービスのシフト/ルート最適化市場</li>
+          <li>創薬領域 AI（公開情報のみ）</li>
+          <li>ゼロトラスト設計と医療情報安全管理ガイドライン</li>
+          <li>競合プレイヤー 10 社の機能・価格・モデル評価</li>
+        </ul>
+      </div>
+      <div class="callout">
+        <p class="eyebrow">検証プロセス</p>
+        <ul class="bul">
+          <li>Phase A — Web 一次調査（公開資料・行政資料）</li>
+          <li>Phase B — 戦略文書化（実装/セキュリティ/差別化）</li>
+          <li>Phase C — Devil's Advocate（前提・盲点・代替案）</li>
+          <li>Phase D — Critical 5 改訂方針の特定</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="quote-head">本レポートを貫く 4 点セットの仮説</h3>
+    <ol class="numbered-list">
+      <li><b>エンジニアリング統合力。</b>FE / BE / Server / Security の全層を 1 人で設計可能であること。</li>
+      <li><b>ビジネス・現場理解。</b>収益化と運用を見据えた要件化ができること。</li>
+      <li><b>最新技術キャッチアップ。</b>フロンティアモデルの世代差を毎週評価すること。</li>
+      <li><b>顧客体験設計。</b>両手塞がり・手袋着用・片手タップ前提の UI を設計できること。</li>
+    </ol>
+    <p class="aside">
+      これら 4 つを束ねる 5 番目の能力として「ライブ提案力」 — 商談中に AI を駆使してプロトタイプを即時提示する統合力 — を仮置きしている。本レポート §06 でその妥当性を検証する。
+    </p>
+  </div>
+</article>
+
+<!-- 02 Research Note -->
+<article id="research-note" class="chapter dark">
+  <div class="wrap">
+    <header class="chapter-head">
+      <span class="chapter-num">02</span>
+      <h2>Research Note<br><span class="ja">異領域研究者との対話設計</span></h2>
+      <p class="chapter-deck">
+        AI 創薬領域のキーパーソン研究を題材に、「売り込みではなく相手のために時間を使う」対話の汎用フレームを抽出する。
+      </p>
+    </header>
+
+    <div class="profile-card">
+      <div class="profile-meta">
+        <p class="eyebrow inv">Case Study</p>
+        <p class="name">FRONTEO &amp; AI 創薬</p>
+        <p class="role">公開記事から再構成した研究ノート</p>
+      </div>
+      <ul class="profile-detail">
+        <li>FRONTEO は KIBIT という独自軽量 NLP を中核に、AI 創薬支援サービス Drug Discovery AI Factory を 2023 年 7 月に開始</li>
+        <li>標的分子探索という創薬 AI の未開拓分野を狙う</li>
+        <li>700 → 100 → 20 → 5 という標的絞り込みで、PubMed 未収載の有望候補を発見した実績を公表</li>
+        <li>同社経営陣はメディアで「非連続的発見こそ大切」「メカニズムまで分からなければ研究が進まない」と発言</li>
+        <li>EROOM の法則（創薬コスト 9 年で倍増）への問題意識を公的に明示</li>
+      </ul>
+    </div>
+
+    <h3>異領域対話の汎用フレーム</h3>
+    <div class="step-grid">
+      <div class="step"><span class="step-num">i</span><h4>入口</h4><p>共通項を 1 つ見つけて、そこから入る。教えを請うではなく対等な後輩として。</p></div>
+      <div class="step"><span class="step-num">ii</span><h4>共鳴</h4><p>相手の最新発言を読み込んで、自分の現場感を重ねる。事前準備が敬意の証明。</p></div>
+      <div class="step"><span class="step-num">iii</span><h4>本題</h4><p>学ぶ質問と返せる手土産を半々で。一方通行にしない。</p></div>
+      <div class="step"><span class="step-num">iv</span><h4>閉じ</h4><p>Ask は控えめに。布石だけ残し、決定は次回に持ち越す。</p></div>
+    </div>
+
+    <h3>対話の 5 つの戒め</h3>
+    <ul class="rules">
+      <li>売り込まない。受注の話は初回ではしない。</li>
+      <li>媚びない。専門家として尊敬する姿勢を貫く。</li>
+      <li>読んできた証明を冒頭で示す。</li>
+      <li>沈黙を恐れない。質問を厳選する。</li>
+      <li>手土産は要請があってから。資料を最初に出さない。</li>
+    </ul>
+
+    <p class="source-note">
+      Sources:
+      <a href="https://www.nikkei.com/article/DGKKZO95276100X20C26A3TCT000/">日経 2026-03-30</a> ·
+      <a href="https://lifescience.fronteo.com/toyoshiba">FRONTEO</a> ·
+      <a href="https://xtech.nikkei.com/atcl/nxt/column/18/00001/08470/">日経xTECH</a> ·
+      <a href="https://www.nikkei-science.com/202402_014.html">日経サイエンス</a>
+    </p>
+  </div>
+</article>
+
+<!-- 03 Caregiving -->
+<article id="caregiving" class="chapter">
+  <div class="wrap">
+    <header class="chapter-head">
+      <span class="chapter-num">03</span>
+      <h2>Caregiving<br><span class="ja">シフトとルートの「3 層の壁」</span></h2>
+      <p class="chapter-deck">
+        「自分ですぐ作れる」感覚は半分正しく半分危険。プロトタイプは 1 週間、本物は 1 年仕事。
+      </p>
+    </header>
+
+    <div class="three-walls">
+      <div class="wall">
+        <p class="wall-num">i</p>
+        <h3>制度の壁</h3>
+        <p>処遇改善加算 4 区分・最大 24.5%、3 年改定＋毎年運用通知。
+        制度追従なしに SaaS は半年で陳腐化する。</p>
+      </div>
+      <div class="wall">
+        <p class="wall-num">ii</p>
+        <h3>暗黙ルールの壁</h3>
+        <p>相性・性別・資格・移動手段・利用者 NG・駐車場・雨天ルート — 言語化されない制約が膨大。
+        Excel 派 1,280 件 vs ICT 199 件（2024 調査）。</p>
+      </div>
+      <div class="wall">
+        <p class="wall-num">iii</p>
+        <h3>突発変更の壁</h3>
+        <p>利用者キャンセル／ヘルパー急病で全部崩れる。
+        「自動化を断念した方へ」というベンダー訴求が業界に存在する。</p>
+      </div>
+    </div>
+
+    <h3>競合マップ</h3>
+    <table class="data-table">
+      <thead><tr><th>区分</th><th>プレイヤー</th><th>導入規模</th><th>強み</th></tr></thead>
+      <tbody>
+        <tr><td>統合型</td><td>カナミック</td><td>40,500 事業所</td><td>AI 訪問ルート、業務全般</td></tr>
+        <tr><td>統合型</td><td>カイポケ</td><td>国内最大級</td><td>計画書連動、訪問特化</td></tr>
+        <tr><td>特化型</td><td>CareMaker</td><td>事例多数</td><td>業務時間 75% 削減</td></tr>
+        <tr><td>特化型</td><td>Care-wing</td><td>2,200+</td><td>2009 年〜、記録連動</td></tr>
+        <tr><td>シフト AI</td><td>miramos（コニカミノルタ）</td><td>—</td><td>修正の連鎖が起きにくい</td></tr>
+        <tr><td>シフト AI</td><td>らくしふ</td><td>30,000+</td><td>LINE 連携</td></tr>
+        <tr><td>勤怠</td><td>ジョブカン勤怠</td><td>5 万社</td><td>シフト自動作成</td></tr>
+      </tbody>
+    </table>
+
+    <h3>残された pain — 刺し込みポイント</h3>
+    <ul class="bul">
+      <li>突発変更時のリアルタイム再最適化＋通知（明確に未解決）</li>
+      <li>暗黙ルールの自動学習（履歴と修正パターンから推論）</li>
+      <li>既存パッケージへの API アドオン路線</li>
+      <li>片手タップ UX（既存大手の弱点 = UI 複雑）</li>
+      <li>加算最適化 AI（経営者 ROI に直結）</li>
+    </ul>
+
+    <p class="source-note">
+      Sources:
+      <a href="https://care-wing.jp/column/shift_2502/">Care-wing</a> ·
+      <a href="https://shiftlife.jp/shift-tool/">Shift Life</a> ·
+      <a href="https://prtimes.jp/main/html/rd/p/000000059.000050437.html">カナミック</a> ·
+      <a href="https://caremaker.jp/">CareMaker</a> ·
+      <a href="https://note.com/light_rue6978/n/nc588dde631a6">オルデンティア</a> ·
+      <a href="https://ads.kaipoke.biz/home-visit/operation/law-amendment-2024-home-visit.html">カイポケ 改定</a>
+    </p>
+  </div>
+</article>
+
+<!-- 04 Architecture -->
+<article id="architecture" class="chapter">
+  <div class="wrap">
+    <header class="chapter-head">
+      <span class="chapter-num">04</span>
+      <h2>Architecture<br><span class="ja">OR-Tools × LLM ハイブリッド</span></h2>
+      <p class="chapter-deck">
+        厳密制約は数理で。暗黙ルールは LLM で。両者の責務分離が信頼を生む。
+      </p>
+    </header>
+
+    <pre class="ascii">
+[人間の自然言語入力] → [LLM 構造化]
+                          ↓
+                    [OR-Tools CP-SAT] ← 法令・資格・労基（厳密）
+                          ↓
+                    [候補解 N 個]
+                          ↓
+                    [LLM 評価器] ← 暗黙ルール・現場感（柔軟）
+                          ↓
+                    [トップ K + 理由生成]
+                          ↓
+                    [管理者 UI]
+    </pre>
+
+    <h3>3 つの差別化機能</h3>
+    <div class="grid-3">
+      <div class="card">
+        <p class="eyebrow">i</p>
+        <h4>突発変更<br>3 分以内 SLA</h4>
+        <p>イベント検知 → 影響範囲算出 → 増分最適化 → 並行候補 3 つ → LINE/SMS 通知。</p>
+      </div>
+      <div class="card">
+        <p class="eyebrow">ii</p>
+        <h4>暗黙ルール<br>自動学習</h4>
+        <p>管理者の手修正差分から LLM がルール候補を推論。半年で言語化された資産に。</p>
+      </div>
+      <div class="card">
+        <p class="eyebrow">iii</p>
+        <h4>加算最適化<br>経営 ROI</h4>
+        <p>処遇改善Ⅰ〜Ⅳ・特定事業所・サービス提供体制を網羅。月次収益向上を実証目標。</p>
+      </div>
+    </div>
+
+    <h3>Phase 別ロードマップ</h3>
+    <ol class="phase-list">
+      <li><span class="phase-tag">Phase 0</span><span>1〜2 週間 — CSV → OR-Tools → CSV の PoC、商談ライブデモ用。</span></li>
+      <li><span class="phase-tag">Phase 1</span><span>1〜3 か月 — α 版、シフト最適化コア、暗黙ルール手動入力。</span></li>
+      <li><span class="phase-tag">Phase 2</span><span>3〜6 か月 — モバイル、突発変更通知、LINE 連携、API アドオン。</span></li>
+      <li><span class="phase-tag">Phase 3</span><span>6〜12 か月 — 本番、加算最適化、ガイドライン 6.0 準拠、SIEM。</span></li>
+      <li><span class="phase-tag">Phase 4</span><span>12 か月+ — 100 社→1000 社、配車管理（デイサービス）展開。</span></li>
+    </ol>
+
+    <p class="source-note">
+      Sources:
+      <a href="https://tech.bm-sms.co.jp/entry/2023/03/28/120000">エス・エム・エス Tech</a> ·
+      <a href="https://note.com/hs294/n/naf4968b38250">LangChain Agent</a> ·
+      <a href="https://developers.google.com/optimization">Google OR-Tools</a> ·
+      <a href="https://kaigo.intertrust.jp/column/2024-syogu/">処遇改善加算</a>
+    </p>
+  </div>
+</article>
+
+<!-- 05 Security -->
+<article id="security" class="chapter">
+  <div class="wrap">
+    <header class="chapter-head">
+      <span class="chapter-num">05</span>
+      <h2>Security<br><span class="ja">7 層のゼロトラスト</span></h2>
+      <p class="chapter-deck">
+        介護データは要配慮個人情報。守りが甘いと事業継続不可。
+        2027 年度までの二要素認証義務化が乗り換え需要を生む。
+      </p>
+    </header>
+
+    <h3>規制マップ</h3>
+    <table class="data-table">
+      <thead><tr><th>規制</th><th>核心</th></tr></thead>
+      <tbody>
+        <tr><td>個人情報保護法</td><td>要配慮個人情報の取扱、漏洩報告義務</td></tr>
+        <tr><td>医療・介護関係事業者ガイダンス</td><td>利用目的特定、第三者提供制限</td></tr>
+        <tr><td>医療情報システム安全管理 GL 6.0</td><td>真正性・見読性・保存性、二要素認証（2027 年度まで）</td></tr>
+        <tr><td>3 省 2 ガイドライン</td><td>クラウド事業者側の責任分界</td></tr>
+        <tr><td>医療法施行規則第 14 条第 2 項</td><td>サイバーセキュリティ確保が法令上の義務</td></tr>
+        <tr><td>業務継続計画（BCP）</td><td>2024 改定で未策定減算 −1%</td></tr>
+      </tbody>
+    </table>
+
+    <h3>7 層実装</h3>
+    <ol class="layer-list">
+      <li><b>Identity</b> — IDaaS + MFA + FIDO2 + リスクベース + JIT 失効</li>
+      <li><b>Device</b> — BYOD は MAM、Jailbreak 検知、リモートワイプ</li>
+      <li><b>Network</b> — 脱 VPN、ZTNA / IAP、TLS 1.3 必須、mTLS</li>
+      <li><b>Application</b> — ABAC、短命トークン、レート制限、入力検証</li>
+      <li><b>Data</b> — 暗号化 at-rest/in-transit/in-use、PostgreSQL RLS、Immutable Backup</li>
+      <li><b>Visibility</b> — SIEM、不変監査ログ、5 分以内アラート</li>
+      <li><b>Governance</b> — ISMS / Pマーク / ISO 27017 / 27018</li>
+    </ol>
+
+    <h3>使いやすさを殺さない 5 つのトリック</h3>
+    <ul class="bul">
+      <li>WebAuthn デフォルトで「パスワードレス」</li>
+      <li>業務スマホは 30 日「信頼デバイス」記憶</li>
+      <li>LINE 通知ワンタップ MFA</li>
+      <li>緊急時の Break-Glass コード</li>
+      <li>ヘルパー UI は 3 画面のみに最小化</li>
+    </ul>
+
+    <p class="source-note">
+      Sources:
+      <a href="https://www.mhlw.go.jp/stf/shingi/0000516275_00006.html">厚労省 GL 6.0</a> ·
+      <a href="https://www.mhlw.go.jp/content/10808000/001582980.pdf">本体 PDF</a> ·
+      <a href="https://www.mhlw.go.jp/content/10808000/001145860.pdf">Q&A</a> ·
+      <a href="https://www.ipa.go.jp/jinzai/ics/core_human_resource/final_project/2022/ngi93u0000002ko3-att/000099778.pdf">IPA</a> ·
+      <a href="https://learn.microsoft.com/ja-jp/security/zero-trust/zero-trust-identity-device-access-policies-overview">Microsoft</a> ·
+      <a href="https://aws.amazon.com/jp/blogs/news/japan-security-guidelines-for-medical-information-systems-2023-06/">AWS</a>
+    </p>
+  </div>
+</article>
+
+<!-- 06 Moat -->
+<article id="moat" class="chapter dark">
+  <div class="wrap">
+    <header class="chapter-head">
+      <span class="chapter-num">06</span>
+      <h2>Moat<br><span class="ja">Speed × Knowledge × Network</span></h2>
+      <p class="chapter-deck">
+        模倣困難性は 3 層構造で説明する。すべて時間で買える Moat ではない。
+      </p>
+    </header>
+
+    <blockquote class="pull">
+      フロンティア AI を毎日触り、現場で動くプロトタイプを 1 週間で作り、
+      エンタープライズ品質のセキュリティで本番運用まで持っていく。
+      この 4 つを同時にやれる組織は、日本に多くない。
+    </blockquote>
+
+    <div class="moat-grid">
+      <div class="moat">
+        <p class="moat-tag">Layer i</p>
+        <h3>Speed Moat</h3>
+        <p>商談から本番リリースまで 1 週間〜1 か月。大手は 1 年。組織構造そのものが速度を殺す。</p>
+      </div>
+      <div class="moat">
+        <p class="moat-tag">Layer ii</p>
+        <h3>Knowledge Moat</h3>
+        <p>最新 AI × 介護現場 × 制度 × セキュリティ — 4 方向の同時更新。1 つでも止まると陳腐化する。</p>
+      </div>
+      <div class="moat">
+        <p class="moat-tag">Layer iii</p>
+        <h3>Network Moat</h3>
+        <p>長年の協働ネットワーク。数年単位の蓄積、お金で買えない信頼関係。</p>
+      </div>
+    </div>
+
+    <h3>顧客タイプ別ピッチ</h3>
+    <div class="pitch-grid">
+      <div class="pitch">
+        <p class="pitch-tag inv">Engineer</p>
+        <p>OR-Tools の制約最適化と LLM を責務分離で構成、PostgreSQL RLS でテナント分離、ガイドライン 6.0 準拠で ISMS 取得視野。</p>
+      </div>
+      <div class="pitch">
+        <p class="pitch-tag inv">Executive</p>
+        <p>突発変更で全部崩れる現場の苦痛を AI が 3 分で再最適化、加算最大化まで提案。月次収益向上を実証する設計。アドオン型サブスクリプション。</p>
+      </div>
+      <div class="pitch">
+        <p class="pitch-tag inv">On-site</p>
+        <p>シフト作成 7 時間が 30 分に。利用者キャンセルで AI が 3 分で代替案 3 つ。手袋でも片手で押せる UI。</p>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- 07 Critique -->
+<article id="critique" class="chapter">
+  <div class="wrap">
+    <header class="chapter-head">
+      <span class="chapter-num">07</span>
+      <h2>Critique<br><span class="ja">Devil&rsquo;s Advocate の判決</span></h2>
+      <p class="chapter-deck">
+        綺麗にまとまった戦略文書を、情け容赦なく潰しにかかる。CONDITIONAL 判定。
+      </p>
+    </header>
+
+    <div class="verdict">
+      <p class="verdict-tag">Verdict</p>
+      <p class="verdict-text">CONDITIONAL — 5 つの Critical を解消するまで、本番投資判断は下せない。</p>
+    </div>
+
+    <h3>Critical（即対応必須）</h3>
+    <ol class="critical-list">
+      <li>
+        <span class="c-num">C1</span>
+        <h4>大手 SaaS アドオン路線は構造的に詰む可能性</h4>
+        <p>API 非公開・ToS 違反リスク・母艦による内製化リスク。Atlassian / Salesforce の歴史的教訓と同じ構造。</p>
+      </li>
+      <li>
+        <span class="c-num">C2</span>
+        <h4>OR-Tools × LLM のコスト試算が赤字確定</h4>
+        <p>フロンティアモデル運用で 100 事業所スケール時に推論コストが売上を超える。Self-host が前提条件。</p>
+      </li>
+      <li>
+        <span class="c-num">C3</span>
+        <h4>「1 人で全部」と「組織化スケール」の論理矛盾</h4>
+        <p>組織化した瞬間に Speed Moat は消える。属人性は moat ではなく初期段階の特権と位置付け直し、再現可能な方法論に転換。</p>
+      </li>
+      <li>
+        <span class="c-num">C4</span>
+        <h4>Edge ランタイムと国内データ保管要件の矛盾</h4>
+        <p>ガイドライン 6.0 はデータの国内保管を強く推奨。エッジは公開情報のみ、個人情報は AWS 東京 or さくらに統一。</p>
+      </li>
+      <li>
+        <span class="c-num">C5</span>
+        <h4>暗黙ルール学習のコールドスタート問題</h4>
+        <p>初期段階で学習データはゼロ。半年契約継続させる別の理由が必要。業界共通テンプレ初期搭載で回避。</p>
+      </li>
+    </ol>
+
+    <h3>Warning（対応推奨）</h3>
+    <ul class="bul tight">
+      <li><b>W1.</b> 突発変更 3 分 SLA は技術的に強気すぎる。Warm-start 増分最適化は研究レベル。</li>
+      <li><b>W2.</b> 加算最適化 AI が不正請求のサジェストと誤解されるリスク。</li>
+      <li><b>W3.</b> 制度 DB の維持コスト（自治体加算 1700 個別）が過小評価。</li>
+      <li><b>W4.</b> iOS の MAM 制限は厳しい — スクショ抑止は API で不可能。</li>
+      <li><b>W5.</b> ISMS 取得は初期 ¥500〜800 万、年次 ¥100〜200 万。低単価アドオンモデルが破綻。</li>
+      <li><b>W6.</b> 抽象的な希少性主張は商談で詰められる。具体性を求められると崩れる。</li>
+      <li><b>W7.</b> ライブ提案力はスケールしない。一定社数で物理的限界。</li>
+    </ul>
+
+    <h3>戦略的に再考すべき</h3>
+    <div class="suggest-grid">
+      <div class="suggest">
+        <p class="suggest-tag">Pivot</p>
+        <h4>デイサービス配車から入る</h4>
+        <p>訪問介護は競合密集 + 制度複雑 + 倒産多発。デイサービス配車は競合が薄く、利幅も大きい。</p>
+      </div>
+      <div class="suggest">
+        <p class="suggest-tag">Timing</p>
+        <h4>Why Now を 2027 年 4 月に</h4>
+        <p>2024 年改定は効果減衰。二要素認証義務化が本命の乗り換えドライバ。2026 年 Q4 から事前需要を取りに行く。</p>
+      </div>
+      <div class="suggest">
+        <p class="suggest-tag">Validation</p>
+        <h4>PoC 前に有償契約 5 社</h4>
+        <p>少額 LOI を取り付けてから実装に入る。投資判断が劇的に楽になる。</p>
+      </div>
+      <div class="suggest">
+        <p class="suggest-tag">Cost</p>
+        <h4>OSS モデルの self-host</h4>
+        <p>Llama 3.3 70B / Qwen 3 / DeepSeek を Bedrock or 自社 GPU で。これが本物の Operational Moat になる。</p>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- 08 References -->
+<section id="references" class="references">
+  <div class="wrap">
+    <header class="chapter-head">
+      <span class="chapter-num">08</span>
+      <h2>References<br><span class="ja">出典 27 件</span></h2>
+    </header>
+
+    <ol class="ref-list">
+      <li><a href="https://www.nikkei.com/article/DGKKZO95276100X20C26A3TCT000/">日本経済新聞 — AI 創薬の実力は 非連続的発見こそ大切</a></li>
+      <li><a href="https://www.nikkei.com/article/DGXZQOCD208YD0Q6A220C2000000/">日本経済新聞 — AI 創薬の実力引き出せ データ生かし、有力候補を素早く</a></li>
+      <li><a href="https://lifescience.fronteo.com/toyoshiba">FRONTEO Life Science — リサーチノートの参考ページ</a></li>
+      <li><a href="https://xtech.nikkei.com/atcl/nxt/column/18/00001/08470/">日経 xTECH — AI 創薬で 100 億円を目指す、FRONTEO が「仮説生成」を強みに事業拡大</a></li>
+      <li><a href="https://www.nikkei-science.com/202402_014.html">日経サイエンス 2024-02 — 「言葉の AI」数学で磨く 創薬や診断を強力支援</a></li>
+      <li><a href="https://bio.nikkeibp.co.jp/atcl/news/p1/25/03/20/13108/">日経バイオテク — AI による新たな創薬仮説に検証データを付けて提案していく</a></li>
+      <li><a href="https://care-wing.jp/column/shift_2502/">Care-wing — 訪問介護シフト管理のベストな方法とは</a></li>
+      <li><a href="https://shiftlife.jp/shift-tool/">Shift Life — 介護シフト管理 自動作成アプリ・ソフト 8 選 2025</a></li>
+      <li><a href="https://shiftlife.jp/ai-shift/">Shift Life — AI アルゴリズム搭載シフト自動作成ソフト</a></li>
+      <li><a href="https://prtimes.jp/main/html/rd/p/000000059.000050437.html">PR TIMES — カナミックかんたん AI 訪問ルート リリース</a></li>
+      <li><a href="https://caremaker.jp/">CareMaker — 訪問看護・介護のスケジュール作成を AI が自動化</a></li>
+      <li><a href="https://care-viewer.com/column/home-care-schedule-management">CareViewer — 訪問介護のスケジュール管理を AI で劇的改善</a></li>
+      <li><a href="https://www.kanamic.net/care/">カナミックネットワーク — 介護向けシステム</a></li>
+      <li><a href="https://note.com/light_rue6978/n/nc588dde631a6">オルデンティア — 訪問介護効率化完全ガイド</a></li>
+      <li><a href="https://ads.kaipoke.biz/home-visit/operation/law-amendment-2024-home-visit.html">カイポケ — 2024 年度 訪問介護の介護報酬改定情報まとめ</a></li>
+      <li><a href="https://kaigo.intertrust.jp/column/2024-syogu/">まもる君クラウド — 処遇改善加算の算定要件や計算方法</a></li>
+      <li><a href="https://gemmed.ghc-j.com/?p=58911">GemMed — 3 種類の処遇改善加算を新たな介護職員等処遇改善加算に一本化</a></li>
+      <li><a href="https://www.aspicjapan.org/asu/article/34943">アスピック — 介護施設向けシフト自動作成ソフト 15 選</a></li>
+      <li><a href="https://hospi.ai/beginner/">ほすぴタッチ — 勤務ルールが特殊すぎて自動化を断念した方へ</a></li>
+      <li><a href="https://www.tryeting.jp/column/1521/">TRYETING — 介護施設におけるシフト作成の特徴と効率化ガイド</a></li>
+      <li><a href="https://www.mhlw.go.jp/stf/shingi/0000516275_00006.html">厚生労働省 — 医療情報システムの安全管理に関するガイドライン 第 6.0 版</a></li>
+      <li><a href="https://www.mhlw.go.jp/content/10808000/001582980.pdf">厚生労働省 — ガイドライン 6.0 本体 PDF</a></li>
+      <li><a href="https://www.mhlw.go.jp/content/10808000/001145860.pdf">厚生労働省 — ガイドライン 6.0 Q&A 令和 7 年 5 月版</a></li>
+      <li><a href="https://www.ipa.go.jp/jinzai/ics/core_human_resource/final_project/2022/ngi93u0000002ko3-att/000099778.pdf">IPA — ゼロトラスト移行のすゝめ</a></li>
+      <li><a href="https://learn.microsoft.com/ja-jp/security/zero-trust/zero-trust-identity-device-access-policies-overview">Microsoft Learn — Zero Trust ID とデバイス アクセスの構成</a></li>
+      <li><a href="https://aws.amazon.com/jp/blogs/news/japan-security-guidelines-for-medical-information-systems-2023-06/">AWS Blog — 医療情報ガイドラインの改定から読み解くクラウド化</a></li>
+      <li><a href="https://tech.bm-sms.co.jp/entry/2023/03/28/120000">エス・エム・エス Tech — 数理最適化によって訪問介護のシフトスケジューリングモデルを作ってみた話</a></li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <p class="foot-brand">Radio University</p>
+        <p class="foot-tag">AI Strategy Field Report — Vol. 01</p>
+      </div>
+      <div>
+        <p class="foot-meta">Compiled in Tokyo, May 2026.</p>
+        <p class="foot-meta">For research &amp; iteration.</p>
+      </div>
+      <div>
+        <p class="foot-meta">No tracking. No analytics.</p>
+        <p class="foot-meta">Static page on GitHub Pages.</p>
+      </div>
+    </div>
+    <p class="colophon">
+      Set in Cormorant Garamond, Inter, Noto Serif JP &amp; JetBrains Mono.
+      Built without frameworks.
+    </p>
+  </div>
+</footer>
+
+<script src="assets/main.js"></script>
+</body>
+</html>
