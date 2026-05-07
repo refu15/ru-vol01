@@ -22,7 +22,6 @@
     </a>
     <nav class="site-nav" aria-label="Primary">
       <a href="#methodology">Methodology</a>
-      <a href="#research-note">Research</a>
       <a href="#caregiving">Caregiving</a>
       <a href="#architecture">Architecture</a>
       <a href="#security">Security</a>
@@ -47,13 +46,13 @@
       AI 事業戦略と<br>競合優位の構造。
     </h1>
     <p class="lede">
-      訪問介護のシフト管理・ルート最適化、創薬領域の関係構築、ゼロトラスト設計、
-      そして「真似のできない競合優位」の構造を、4 領域 9 文書にわたり徹底検証した戦略レポート。
+      訪問介護のシフト管理・ルート最適化、ゼロトラスト設計、
+      そして「真似のできない競合優位」の構造を、4 領域 8 文書にわたり徹底検証した戦略レポート。
       <em>Vol.01 — Caregiving SaaS edition.</em>
     </p>
     <dl class="key-figures">
       <div><dt>Critical risks</dt><dd>05</dd></div>
-      <div><dt>Sources cited</dt><dd>27</dd></div>
+      <div><dt>Sources cited</dt><dd>21</dd></div>
       <div><dt>Implementation phases</dt><dd>05</dd></div>
       <div><dt>Strategic layers</dt><dd>03</dd></div>
     </dl>
@@ -65,13 +64,12 @@
     <p class="eyebrow">Contents</p>
     <ol class="toc">
       <li><a href="#methodology"><span class="num">01</span><span class="label">Methodology — レポート設計の前提</span></a></li>
-      <li><a href="#research-note"><span class="num">02</span><span class="label">Research Note — 異領域研究者との対話設計</span></a></li>
-      <li><a href="#caregiving"><span class="num">03</span><span class="label">Caregiving — シフトとルートの「3層の壁」</span></a></li>
-      <li><a href="#architecture"><span class="num">04</span><span class="label">Architecture — OR-Tools × LLM ハイブリッド</span></a></li>
-      <li><a href="#security"><span class="num">05</span><span class="label">Security — 7 層のゼロトラスト</span></a></li>
-      <li><a href="#moat"><span class="num">06</span><span class="label">Moat — Speed / Knowledge / Network</span></a></li>
-      <li><a href="#critique"><span class="num">07</span><span class="label">Critique — Devil&rsquo;s Advocate の判決</span></a></li>
-      <li><a href="#references"><span class="num">08</span><span class="label">References — 出典 27 件</span></a></li>
+      <li><a href="#caregiving"><span class="num">02</span><span class="label">Caregiving — シフトとルートの「3層の壁」</span></a></li>
+      <li><a href="#architecture"><span class="num">03</span><span class="label">Architecture — OR-Tools × LLM ハイブリッド</span></a></li>
+      <li><a href="#security"><span class="num">04</span><span class="label">Security — 7 層のゼロトラスト</span></a></li>
+      <li><a href="#moat"><span class="num">05</span><span class="label">Moat — Speed / Knowledge / Network</span></a></li>
+      <li><a href="#critique"><span class="num">06</span><span class="label">Critique — Devil&rsquo;s Advocate の判決</span></a></li>
+      <li><a href="#references"><span class="num">07</span><span class="label">References — 出典 21 件</span></a></li>
     </ol>
   </div>
 </section>
@@ -92,9 +90,9 @@
         <p class="eyebrow">調査範囲</p>
         <ul class="bul">
           <li>訪問介護・デイサービスのシフト/ルート最適化市場</li>
-          <li>創薬領域 AI（公開情報のみ）</li>
           <li>ゼロトラスト設計と医療情報安全管理ガイドライン</li>
           <li>競合プレイヤー 10 社の機能・価格・モデル評価</li>
+          <li>2024 介護報酬改定と 2027 二要素認証義務化の影響</li>
         </ul>
       </div>
       <div class="callout">
@@ -116,69 +114,16 @@
       <li><b>顧客体験設計。</b>両手塞がり・手袋着用・片手タップ前提の UI を設計できること。</li>
     </ol>
     <p class="aside">
-      これら 4 つを束ねる 5 番目の能力として「ライブ提案力」 — 商談中に AI を駆使してプロトタイプを即時提示する統合力 — を仮置きしている。本レポート §06 でその妥当性を検証する。
+      これら 4 つを束ねる 5 番目の能力として「ライブ提案力」 — 商談中に AI を駆使してプロトタイプを即時提示する統合力 — を仮置きしている。本レポート §05 でその妥当性を検証する。
     </p>
   </div>
 </article>
 
-<!-- 02 Research Note -->
-<article id="research-note" class="chapter dark">
-  <div class="wrap">
-    <header class="chapter-head">
-      <span class="chapter-num">02</span>
-      <h2>Research Note<br><span class="ja">異領域研究者との対話設計</span></h2>
-      <p class="chapter-deck">
-        AI 創薬領域のキーパーソン研究を題材に、「売り込みではなく相手のために時間を使う」対話の汎用フレームを抽出する。
-      </p>
-    </header>
-
-    <div class="profile-card">
-      <div class="profile-meta">
-        <p class="eyebrow inv">Case Study</p>
-        <p class="name">FRONTEO &amp; AI 創薬</p>
-        <p class="role">公開記事から再構成した研究ノート</p>
-      </div>
-      <ul class="profile-detail">
-        <li>FRONTEO は KIBIT という独自軽量 NLP を中核に、AI 創薬支援サービス Drug Discovery AI Factory を 2023 年 7 月に開始</li>
-        <li>標的分子探索という創薬 AI の未開拓分野を狙う</li>
-        <li>700 → 100 → 20 → 5 という標的絞り込みで、PubMed 未収載の有望候補を発見した実績を公表</li>
-        <li>同社経営陣はメディアで「非連続的発見こそ大切」「メカニズムまで分からなければ研究が進まない」と発言</li>
-        <li>EROOM の法則（創薬コスト 9 年で倍増）への問題意識を公的に明示</li>
-      </ul>
-    </div>
-
-    <h3>異領域対話の汎用フレーム</h3>
-    <div class="step-grid">
-      <div class="step"><span class="step-num">i</span><h4>入口</h4><p>共通項を 1 つ見つけて、そこから入る。教えを請うではなく対等な後輩として。</p></div>
-      <div class="step"><span class="step-num">ii</span><h4>共鳴</h4><p>相手の最新発言を読み込んで、自分の現場感を重ねる。事前準備が敬意の証明。</p></div>
-      <div class="step"><span class="step-num">iii</span><h4>本題</h4><p>学ぶ質問と返せる手土産を半々で。一方通行にしない。</p></div>
-      <div class="step"><span class="step-num">iv</span><h4>閉じ</h4><p>Ask は控えめに。布石だけ残し、決定は次回に持ち越す。</p></div>
-    </div>
-
-    <h3>対話の 5 つの戒め</h3>
-    <ul class="rules">
-      <li>売り込まない。受注の話は初回ではしない。</li>
-      <li>媚びない。専門家として尊敬する姿勢を貫く。</li>
-      <li>読んできた証明を冒頭で示す。</li>
-      <li>沈黙を恐れない。質問を厳選する。</li>
-      <li>手土産は要請があってから。資料を最初に出さない。</li>
-    </ul>
-
-    <p class="source-note">
-      Sources:
-      <a href="https://www.nikkei.com/article/DGKKZO95276100X20C26A3TCT000/">日経 2026-03-30</a> ·
-      <a href="https://lifescience.fronteo.com/toyoshiba">FRONTEO</a> ·
-      <a href="https://xtech.nikkei.com/atcl/nxt/column/18/00001/08470/">日経xTECH</a> ·
-      <a href="https://www.nikkei-science.com/202402_014.html">日経サイエンス</a>
-    </p>
-  </div>
-</article>
-
-<!-- 03 Caregiving -->
+<!-- 02 Caregiving -->
 <article id="caregiving" class="chapter">
   <div class="wrap">
     <header class="chapter-head">
-      <span class="chapter-num">03</span>
+      <span class="chapter-num">02</span>
       <h2>Caregiving<br><span class="ja">シフトとルートの「3 層の壁」</span></h2>
       <p class="chapter-deck">
         「自分ですぐ作れる」感覚は半分正しく半分危険。プロトタイプは 1 週間、本物は 1 年仕事。
@@ -241,11 +186,11 @@
   </div>
 </article>
 
-<!-- 04 Architecture -->
+<!-- 03 Architecture -->
 <article id="architecture" class="chapter">
   <div class="wrap">
     <header class="chapter-head">
-      <span class="chapter-num">04</span>
+      <span class="chapter-num">03</span>
       <h2>Architecture<br><span class="ja">OR-Tools × LLM ハイブリッド</span></h2>
       <p class="chapter-deck">
         厳密制約は数理で。暗黙ルールは LLM で。両者の責務分離が信頼を生む。
@@ -304,11 +249,11 @@
   </div>
 </article>
 
-<!-- 05 Security -->
+<!-- 04 Security -->
 <article id="security" class="chapter">
   <div class="wrap">
     <header class="chapter-head">
-      <span class="chapter-num">05</span>
+      <span class="chapter-num">04</span>
       <h2>Security<br><span class="ja">7 層のゼロトラスト</span></h2>
       <p class="chapter-deck">
         介護データは要配慮個人情報。守りが甘いと事業継続不可。
@@ -361,11 +306,11 @@
   </div>
 </article>
 
-<!-- 06 Moat -->
+<!-- 05 Moat -->
 <article id="moat" class="chapter dark">
   <div class="wrap">
     <header class="chapter-head">
-      <span class="chapter-num">06</span>
+      <span class="chapter-num">05</span>
       <h2>Moat<br><span class="ja">Speed × Knowledge × Network</span></h2>
       <p class="chapter-deck">
         模倣困難性は 3 層構造で説明する。すべて時間で買える Moat ではない。
@@ -414,11 +359,11 @@
   </div>
 </article>
 
-<!-- 07 Critique -->
+<!-- 06 Critique -->
 <article id="critique" class="chapter">
   <div class="wrap">
     <header class="chapter-head">
-      <span class="chapter-num">07</span>
+      <span class="chapter-num">06</span>
       <h2>Critique<br><span class="ja">Devil&rsquo;s Advocate の判決</span></h2>
       <p class="chapter-deck">
         綺麗にまとまった戦略文書を、情け容赦なく潰しにかかる。CONDITIONAL 判定。
@@ -496,21 +441,15 @@
   </div>
 </article>
 
-<!-- 08 References -->
+<!-- 07 References -->
 <section id="references" class="references">
   <div class="wrap">
     <header class="chapter-head">
-      <span class="chapter-num">08</span>
-      <h2>References<br><span class="ja">出典 27 件</span></h2>
+      <span class="chapter-num">07</span>
+      <h2>References<br><span class="ja">出典 21 件</span></h2>
     </header>
 
     <ol class="ref-list">
-      <li><a href="https://www.nikkei.com/article/DGKKZO95276100X20C26A3TCT000/">日本経済新聞 — AI 創薬の実力は 非連続的発見こそ大切</a></li>
-      <li><a href="https://www.nikkei.com/article/DGXZQOCD208YD0Q6A220C2000000/">日本経済新聞 — AI 創薬の実力引き出せ データ生かし、有力候補を素早く</a></li>
-      <li><a href="https://lifescience.fronteo.com/toyoshiba">FRONTEO Life Science — リサーチノートの参考ページ</a></li>
-      <li><a href="https://xtech.nikkei.com/atcl/nxt/column/18/00001/08470/">日経 xTECH — AI 創薬で 100 億円を目指す、FRONTEO が「仮説生成」を強みに事業拡大</a></li>
-      <li><a href="https://www.nikkei-science.com/202402_014.html">日経サイエンス 2024-02 — 「言葉の AI」数学で磨く 創薬や診断を強力支援</a></li>
-      <li><a href="https://bio.nikkeibp.co.jp/atcl/news/p1/25/03/20/13108/">日経バイオテク — AI による新たな創薬仮説に検証データを付けて提案していく</a></li>
       <li><a href="https://care-wing.jp/column/shift_2502/">Care-wing — 訪問介護シフト管理のベストな方法とは</a></li>
       <li><a href="https://shiftlife.jp/shift-tool/">Shift Life — 介護シフト管理 自動作成アプリ・ソフト 8 選 2025</a></li>
       <li><a href="https://shiftlife.jp/ai-shift/">Shift Life — AI アルゴリズム搭載シフト自動作成ソフト</a></li>
